@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aruna Hospital — Thallagurijala, Mancherial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-deep:#0F3D3E;
+    --mint-bg:#EFF6F3;
+    --card:#FFFFFF;
+    --amber:#E8871E;
+    --slate:#26332F;
+    --line:#C7D9D3;
+    --teal-soft:#3C6E63;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--mint-bg);
+    color:var(--slate);
+    line-height:1.5;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* Demo banner */
+  .demo-banner{
+    background:var(--teal-deep);
+    color:#DCEBE7;
+    text-align:center;
+    font-size:13px;
+    padding:8px 16px;
+    letter-spacing:0.02em;
+  }
+  .demo-banner b{color:#fff;}
+
+  /* Header */
+  header{
+    background:var(--card);
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:50;
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1080px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:36px;height:36px;border-radius:8px;
+    background:var(--teal-deep);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Bitter',serif;font-weight:700;font-size:18px;
+  }
+  .brand-name{font-family:'Bitter',serif;font-weight:700;font-size:19px;color:var(--teal-deep);}
+  .brand-loc{font-size:12px;color:var(--teal-soft);}
+  nav.links{display:flex;gap:28px;font-size:14px;font-weight:500;}
+  nav.links a{color:var(--slate);opacity:0.75;transition:opacity .15s;}
+  nav.links a:hover{opacity:1;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:7px;
+    font-weight:600;font-size:14px;
+    border:1.5px solid transparent;
+    cursor:pointer;transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:focus-visible, a:focus-visible, button:focus-visible{
+    outline:3px solid var(--amber); outline-offset:2px;
+  }
+  .btn-amber{background:var(--amber);color:#fff;}
+  .btn-amber:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(232,135,30,.35);}
+  .btn-outline{background:transparent;border-color:var(--teal-deep);color:var(--teal-deep);}
+  .btn-outline:hover{background:var(--teal-deep);color:#fff;}
+
+  /* Hero */
+  .hero{padding:64px 24px 0;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--teal-soft);font-weight:600;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  h1{
+    font-family:'Bitter',serif;font-weight:800;
+    font-size:clamp(38px,6vw,64px);
+    color:var(--teal-deep);
+    line-height:1.05;letter-spacing:-0.01em;
+    max-width:780px;
+  }
+  .hero-sub{
+    margin-top:20px;font-size:17px;color:var(--slate);opacity:0.85;
+    max-width:560px;
+  }
+  .hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;}
+
+  .stat-row{
+    display:flex;gap:0;margin-top:52px;
+    border-top:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .stat{
+    flex:1;min-width:150px;
+    padding:20px 20px 20px 0;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat-num{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:26px;color:var(--teal-deep);}
+  .stat-label{font-size:12.5px;color:var(--teal-soft);margin-top:2px;}
+
+  /* ECG signature divider */
+  .ecg{width:100%;height:70px;margin-top:8px;overflow:hidden;}
+  .ecg svg{width:200%;height:100%;animation:scroll-ecg 9s linear infinite;}
+  @keyframes scroll-ecg{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* Sections */
+  section{padding:60px 24px;}
+  .section-inner{max-width:1080px;margin:0 auto;}
+  .section-head{margin-bottom:34px;max-width:620px;}
+  .section-eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:10px;
+  }
+  h2{font-family:'Bitter',serif;font-weight:700;font-size:clamp(26px,3.2vw,34px);color:var(--teal-deep);}
+  .section-desc{margin-top:12px;font-size:15.5px;opacity:0.8;}
+
+  .about{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start;}
+  .about-grid p{font-size:16px;opacity:0.85;max-width:480px;}
+  .badge-list{display:flex;flex-direction:column;gap:14px;}
+  .badge{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--mint-bg);
+  }
+  .badge-icon{
+    width:34px;height:34px;border-radius:7px;background:var(--teal-deep);
+    color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+  }
+  .badge-text b{display:block;font-size:14px;}
+  .badge-text span{font-size:12.5px;opacity:0.7;}
+
+  /* Services */
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .service-card{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:22px;transition:border-color .15s, transform .15s;
+  }
+  .service-card:hover{border-color:var(--teal-soft);transform:translateY(-2px);}
+  .service-icon{font-size:22px;margin-bottom:12px;display:block;}
+  .service-card h3{font-family:'Bitter',serif;font-size:17px;color:var(--teal-deep);margin-bottom:6px;}
+  .service-card p{font-size:13.5px;opacity:0.75;}
+
+  /* Treatments chips */
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;
+    padding:9px 16px;border:1.5px solid var(--teal-deep);border-radius:20px;
+    color:var(--teal-deep);background:var(--card);
+  }
+
+  /* Reviews */
+  .reviews{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .review-summary{
+    display:flex;align-items:center;gap:24px;margin-bottom:32px;
+    padding-bottom:28px;border-bottom:1px solid var(--line);
+  }
+  .review-score{font-family:'Bitter',serif;font-weight:800;font-size:52px;color:var(--teal-deep);}
+  .stars{color:var(--amber);font-size:18px;letter-spacing:2px;}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .review-card{
+    border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--mint-bg);
+  }
+  .review-card .stars{font-size:14px;margin-bottom:10px;}
+  .review-card p{font-size:14px;opacity:0.85;margin-bottom:14px;}
+  .review-card .who{font-size:12.5px;font-weight:600;color:var(--teal-soft);}
+  .placeholder-note{font-size:12px;opacity:0.55;margin-top:18px;font-style:italic;}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .contact-list{display:flex;flex-direction:column;gap:20px;}
+  .contact-item{display:flex;gap:14px;}
+  .contact-item .ico{
+    width:38px;height:38px;border-radius:8px;background:var(--teal-deep);color:#fff;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;
+  }
+  .contact-item b{display:block;font-size:14.5px;}
+  .contact-item span{font-size:13.5px;opacity:0.75;}
+  .map-frame{
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;height:280px;
+  }
+  .map-frame iframe{width:100%;height:100%;border:0;}
+
+  footer{
+    background:var(--teal-deep);color:#DCEBE7;padding:36px 24px;
+  }
+  .footer-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center;}
+  .footer-inner p{font-size:13px;opacity:0.75;max-width:520px;}
+  .footer-brand{font-family:'Bitter',serif;font-weight:700;font-size:16px;color:#fff;}
+
+  @media (max-width: 760px){
+    .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .card-grid{grid-template-columns:1fr 1fr;}
+    .review-grid{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .stat-row{flex-wrap:wrap;}
+    .stat{border-right:none;border-bottom:1px solid var(--line);flex:1 1 45%;}
+  }
+  @media (max-width: 480px){
+    .card-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">Aruna Hospital</div>
+        <div class="brand-loc">Bellampalli, Thallagurijala, Mancherial</div>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="services.html">Services</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-amber">Call Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Open now · Emergency care available</div>
+    <h1>Trusted local care, in Bellampalli, Thallagurijala.</h1>
+    <p class="hero-sub">Aruna Hospital has served the Mancherial community for 6 years, offering emergency physician care, general treatment, and diagnostic services close to home.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-amber">📞 Call Now</a>
+      <a href="#contact" class="btn btn-outline">📍 Get Directions</a>
+      <a href="#contact" class="btn btn-outline">💬 WhatsApp</a>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-num">4.8 / 5</div>
+        <div class="stat-label">Rating · 79 reviews</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6 yrs</div>
+        <div class="stat-label">Serving Mancherial</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24 / 7</div>
+        <div class="stat-label">Emergency care physician</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">14</div>
+        <div class="stat-label">Facility photos on file</div>
+      </div>
+    </div>
+
+    <div class="ecg" aria-hidden="true">
+      <svg viewBox="0 0 800 70" preserveAspectRatio="none">
+        <polyline fill="none" stroke="#3C6E63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+          points="0,35 60,35 80,35 95,10 110,60 125,5 140,45 160,35 260,35 280,35 295,10 310,60 325,5 340,45 360,35
+                  460,35 480,35 495,10 510,60 525,5 540,45 560,35 660,35 680,35 695,10 710,60 725,5 740,45 760,35 800,35"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="section-eyebrow">About</div>
+      <h2>Emergency-ready, community-rooted.</h2>
+      <p style="margin-top:16px;">Aruna Hospital offers expert emergency care physician services for critical medical situations, alongside general and specialist consultations for the Thallagurijala and wider Mancherial area. The hospital is located in Bellampalli Basti, Thallagurijala — easy to reach when minutes matter.</p>
+    </div>
+    <div class="badge-list">
+      <div class="badge">
+        <div class="badge-icon">★</div>
+        <div class="badge-text"><b>4.8 out of 5</b><span>Based on 79 patient ratings</span></div>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">♿</div>
+        <div class="badge-text"><b>Wheelchair accessible parking</b><span>Easy access for all patients</span></div>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">🚻</div>
+        <div class="badge-text"><b>Common bathroom on-site</b><span>Plus additional facilities</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">What we offer</div>
+      <h2>Services at Aruna Hospital</h2>
+      <p class="section-desc">Also listed under Hospitals, Ambulance Services, and Diagnostic Centres in the Thallagurijala directory.</p>
+      <a href="services.html" class="btn btn-outline" style="margin-top:18px;">View all services →</a>
+    </div>
+    <div class="card-grid">
+      <div class="service-card">
+        <span class="service-icon">🚑</span>
+        <h3>Emergency Care</h3>
+        <p>Physician-led care for critical and urgent medical situations.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🩺</span>
+        <h3>General Physician</h3>
+        <p>Everyday consultations, checkups, and ongoing treatment.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">👶</span>
+        <h3>Gynaecologist & Obstetrician</h3>
+        <p>Women's health and maternity-related consultations.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🚐</span>
+        <h3>Ambulance Services</h3>
+        <p>Including AC and air ambulance service listings.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🧪</span>
+        <h3>Diagnostic Centre</h3>
+        <p>Testing services, including kidney procedure diagnostics.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📋</span>
+        <h3>RMP Consultations</h3>
+        <p>Registered medical practitioner appointments available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="treatments" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Conditions treated</div>
+      <h2>What we treat</h2>
+    </div>
+    <div class="chip-row">
+      <span class="chip">Malaria</span>
+      <span class="chip">Hypertension</span>
+      <span class="chip">General illness</span>
+      <span class="chip">Emergency trauma</span>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Patient feedback</div>
+      <h2>What patients say</h2>
+    </div>
+    <div class="review-summary">
+      <div class="review-score">4.8</div>
+      <div>
+        <div class="stars">★★★★★</div>
+        <div style="font-size:13.5px;opacity:0.7;margin-top:4px;">79 ratings & reviews on Justdial</div>
+      </div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Quick attention during an emergency — the physician on duty was calm and clear about next steps."</p>
+        <div class="who">— Sample review, for demo layout</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Convenient location near Market Road, and the staff were easy to reach by phone."</p>
+        <div class="who">— Sample review, for demo layout</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p>"Good general checkup experience. Wheelchair access made it easy for my father."</p>
+        <div class="who">— Sample review, for demo layout</div>
+      </div>
+    </div>
+    <p class="placeholder-note">Note: the three quotes above are placeholder text for this demo layout. Swap in real patient reviews before launch.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="section-eyebrow">Get in touch</div>
+      <h2>Visit or contact us</h2>
+      <div class="contact-list" style="margin-top:24px;">
+        <div class="contact-item">
+          <div class="ico">📍</div>
+          <div><b>Address</b><span>Near Market Road, Bellampalli Basti, Thallagurijala, Mancherial – 504251, Telangana</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="ico">📞</div>
+          <div><b>Phone</b><span>+91 XXXXX XXXXX — add hospital's number here</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="ico">🕒</div>
+          <div><b>Hours</b><span>Emergency care available 24/7 — add OPD timings here</span></div>
+        </div>
+      </div>
+      <a href="#" class="btn btn-amber" style="margin-top:26px;">Send Enquiry</a>
+    </div>
+    <div class="map-frame">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Near+Market+Road,+Bellampalli+Basti,+Thallagurijala,+Mancherial,+Telangana+504251&output=embed">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Aruna Hospital · Thallagurijala</div>
+    <p>Demo concept site generated for design purposes from a public directory listing. Replace placeholder phone number, hours, and reviews with verified information before publishing.</p>
+  </div>
+</footer>
+
+</body>
+</html>
